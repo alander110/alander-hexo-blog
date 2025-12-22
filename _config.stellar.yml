@@ -1,0 +1,109 @@
+# ==================== 站点标识配置 ====================
+# 站点头部LOGO区域设置
+logo:
+  # 站点副标题
+  subtitle: 'Alander的小站 | 欢迎您的到来'
+  # 站点头像，支持Markdown链接格式
+  avatar: '[{config.avatar}](/about/)' # you can set avatar link in _config.yml or '[https://xxx.png](/about/)'
+  # 站点标题，支持HTML标签
+  title: '[{config.title}](/)' # you can set html tag like: '[<img no-lazy height="32px" src="xxx"/>](/)'
+
+# ==================== SEO优化配置 ====================
+# Open Graph配置，用于社交媒体分享时展示网页信息
+open_graph:
+  enable: true
+  twitter_id: # for open_graph meta
+
+# ==================== 文章显示配置 ====================
+# 文章类型决定布局风格
+# 有两种风格可选: tech(默认技术类文章), story(图文类文章，文字和段落间增距大)
+article:
+  type: tech # tech/story
+  # 从文章内容截取一定字数的文字作为摘要
+  auto_excerpt: 200
+  # 文章分享选项
+  share: [wechat, weibo, email, link]
+
+# ==================== 菜单栏配置 ====================
+# 顶部菜单栏设置
+menubar:
+  # 每行显示的菜单项数量
+  columns: 5 # 一行多少个
+  # 菜单项列表，可按照自己需求增加
+  items: # 可按照自己需求增加，符合以下格式即可
+    - id: home
+      theme: ''
+      title: 首页
+      icon: ''
+      url: /
+    - id: tools
+      theme: ''
+      title: 工具
+      icon: ''
+      url: /tools/
+    - id: series
+      theme: ''
+      title: 追剧
+      icon: ''
+      url: /series/
+    - id: friends
+      theme: ''
+      title: 友链
+      icon: ''
+      url: /friends/  
+    - id: about
+      theme: ''
+      title: 关于
+      icon: ''
+      url: /about/
+
+# ==================== 样式配置 ====================
+# 页面样式设置
+style:
+  # 左侧边栏背景设置
+  leftbar:
+    # 背景图片
+    background-image: url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.13/image/sidebar-bg1@small.jpg)
+    # 模糊半径
+    blur-px: 100px # 模糊半径
+    # 模糊背景颜色
+    blur-bg: var(--bg-a60) # 模糊颜色
+
+# ==================== 页脚配置 ====================
+# 页脚社交链接设置
+footer:
+  social:
+    github:
+      icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/08a41b181ce68.svg"/>'
+      url: https://github.com/alander110
+    music:
+      icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/3845874.svg"/>'
+      url: https://y.music.163.com/m/user?id=2092667670
+    unsplash:
+      icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/3616429.svg"/>'
+      url: https://
+    comments:
+      icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/942ebbf1a4b91.svg"/>'
+      url: https://
+
+# ==================== 搜索配置 ====================
+# 文章搜索设置
+search:
+  # 搜索服务类型
+  service: local_search # local_search, todo...
+  # 本地搜索配置
+  local_search:
+    field: all # post, page, all
+    path: /search.json # 搜索文件存放位置
+    content: true # 是否搜索内容
+    skip_search: [] # 指定 path 中的内容不被搜索。
+    codeblock: true # 是否搜索代码块（需要content: true)
+
+# ==================== 评论配置 ====================
+# 评论系统设置
+comments:
+  # 使用的评论服务
+  service: twikoo
+  # Twikoo评论系统配置
+  twikoo:
+    envId: https://alander-twikoo.netlify.app/.netlify/functions/twikoo # vercel函数
