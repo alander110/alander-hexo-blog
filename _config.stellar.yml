@@ -41,11 +41,11 @@ menubar:
       title: 工具
       icon: ''
       url: /tools/
-    - id: series
+    - id: bangumi
       theme: ''
       title: 追剧
       icon: ''
-      url: /series/
+      url: /bangumi/
     - id: friends
       theme: ''
       title: 友链

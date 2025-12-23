@@ -1,0 +1,27 @@
+# 电视剧分类
+series:
+  - title: "权力的游戏"
+    cover: "https://img1.doubanio.com/view/photo/s_ratio_poster/public/p896064368.webp"
+    desc: "史诗级奇幻题材电视剧，维斯特洛大陆的王权争夺战。"
+    rating: 8.9
+    recommend: 5
+    status: "追剧中"
+
+# 电影分类
+movies:
+  - title: "星际穿越"
+    cover: "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2614988097.webp"
+    desc: "一部关于时间、爱与太空探索的科幻巨作。"
+    rating: 9.3
+    recommend: 5
+    status: "已看"
+
+
+# 动漫分类
+anime:
+  - title: "进击的巨人"
+    cover: "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2912972913.webp"
+    desc: "人类与巨人的生存之战，复杂的世界观和深刻的主题。"
+    rating: 9.7
+    recommend: 5
+    status: "已看"
