@@ -1,3 +1,12 @@
+welcome-right:
+  layout: markdown
+  title: 欢迎光临
+  content: |
+    - 欢迎光临我的小站！这里是我记录生活点滴、分享兴趣与思考的小天地。
+    - 无论你是偶然路过，还是特意前来，都希望你能在这里找到一点有趣的内容与温暖的共鸣。
+    - 再次感谢你的到来，愿这片小角落能为你带来片刻的惬意与陪伴。
+
+
 ghuser:
   layout: ghuser
   username: alander110 # your github login username
@@ -20,9 +29,9 @@ tagcloud:
   amount: 100
   orderby: name
   order: 1 # 1, sac 升序；-1, desc 降序
-  color: false # 使用颜色
-  start_color:  # 开始的颜色。您可使用十六进位值（'#b700ff'），rgba（rgba(183, 0, 255, 1)），hsla（hsla(283, 100%, 50%, 1)）或 颜色关键字。此变量仅在 color 参数开启时才有用。
-  end_color:  # 结束的颜色。您可使用十六进位值（'#b700ff'），rgba（rgba(183, 0, 255, 1)），hsla（hsla(283, 100%, 50%, 1)）或 颜色关键字。此变量仅在 color 参数开启时才有用。
+  color: true # 使用颜色
+  start_color: '#4facfe' # 开始的颜色。您可使用十六进位值（'#b700ff'），rgba（rgba(183, 0, 255, 1)），hsla（hsla(283, 100%, 50%, 1)）或 颜色关键字。此变量仅在 color 参数开启时才有用。
+  end_color: '#00f2fe' # 结束的颜色。您可使用十六进位值（'#b700ff'），rgba（rgba(183, 0, 255, 1)），hsla（hsla(283, 100%, 50%, 1)）或 颜色关键字。此变量仅在 color 参数开启时才有用。
   show_count: false # 显示每个标签的文章总数
 
 
@@ -30,4 +39,4 @@ tagcloud:
 issues:
   layout: timeline
   title: "📝 我的动态"
-  api: https://api.github.com/repos/alander110/alander110-hexo/issues?direction=desc&per_page=3
+  api: https://api.github.com/repos/alander110/alander110-hexo/issues?direction=desc&per_page=6
