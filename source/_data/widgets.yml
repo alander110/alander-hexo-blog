@@ -30,4 +30,4 @@ tagcloud:
 issues:
   layout: timeline
   title: "📝 我的动态"
-  api: https://api.github.com/repos/alander110/alander110-hexo/issues?direction=asc&per_page=3
+  api: https://api.github.com/repos/alander110/alander110-hexo/issues?direction=desc&per_page=3

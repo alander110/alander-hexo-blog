@@ -15,9 +15,21 @@ language:
   - en
 timezone: 
 
+inject:
+  head:
+    - <meta name="baidu-site-verification" content="codeva-Y3V2oYEjwP" />
+    - <meta name="msvalidate.01" content="B5E06A84E43A811FA2CA1CFDDFCB53E7" />
+
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://blog.alander.cloud/
+sitemap:
+  url: https://blog.alander.cloud/  # 自己的域名
+  path: sitemap.xml  #站点地图文件名称
+baidusitemap:
+  url: https://blog.alander.cloud/  # 自己的域名
+  path: baidusitemap.xml #站点地图文件名称
+
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
