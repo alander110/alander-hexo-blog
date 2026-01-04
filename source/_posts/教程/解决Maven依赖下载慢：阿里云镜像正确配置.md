@@ -9,7 +9,7 @@ poster:
   color: 
 date: 2025-12-27 00:42:43
 description: 在Maven中配置阿里云镜像，可以提高依赖下载速度。
-cover:
+cover: https://alander-1373233303.cos.ap-nanjing.myqcloud.com/Hexo/Maven.webp
 banner:
 ---
 

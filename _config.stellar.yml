@@ -20,7 +20,7 @@ open_graph:
 article:
   type: tech # tech/story
   # 从文章内容截取一定字数的文字作为摘要
-  auto_excerpt: 200
+  auto_excerpt: 100
   # 文章分享选项
   share: [wechat, weibo, email, link]
 
@@ -60,6 +60,8 @@ menubar:
 # ==================== 样式配置 ====================
 # 页面样式设置
 style:
+  prefers_theme: auto
+  smooth_scroll: true
   # 左侧边栏背景设置
   leftbar:
     # 背景图片

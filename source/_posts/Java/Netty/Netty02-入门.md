@@ -6,10 +6,9 @@ poster:
   topic: Netty入门指南
   headline: Netty学习系列之入门篇
   caption: 从Hello World开始掌握Netty的核心概念和基本用法
-  color: "#42b549"
 date: 2025-12-21
 description: 详细介绍Netty的基本概念、Hello World示例、事件循环机制、Channel和Handler的使用，为深入学习Netty打下基础。
-cover: 
+cover: https://images.unsplash.com/photo-1545987796-200677ee1011
 banner: 
 author: Alander
 ---

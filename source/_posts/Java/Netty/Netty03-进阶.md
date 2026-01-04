@@ -6,10 +6,9 @@ poster:
   topic: Netty进阶技巧
   headline: Netty学习系列之进阶篇
   caption: 深入理解ByteBuf、编解码、粘包半包等核心进阶概念
-  color: "#42b549"
 date: 2025-12-22
 description: 深入探讨Netty的进阶特性，包括ByteBuf详解、编解码器、粘包半包问题处理、心跳机制、安全性等高级主题。
-cover: 
+cover: https://images.unsplash.com/photo-1545987796-200677ee1011
 banner: 
 author: Alander
 ---

@@ -6,10 +6,9 @@ poster:
   topic: Java NIO核心概念
   headline: Netty学习系列之NIO基础
   caption: 深入理解Java NIO的三大组件及实际应用
-  color: "#42b549"
 date: 2025-12-20
 description: 详细介绍Java NIO的核心组件：Channel、Buffer和Selector，包括ByteBuffer的使用、网络编程、零拷贝技术等，为学习Netty框架打下坚实基础。
-cover: Netty
+cover: https://images.unsplash.com/photo-1545987796-200677ee1011
 banner: 
 ---
 

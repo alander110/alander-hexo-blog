@@ -2,6 +2,7 @@
 title: IntelliJ IDEA Windows快捷键大全
 tags: [Java, IDEA]
 categories: [Java, IDEA]
+cover: https://alander-1373233303.cos.ap-nanjing.myqcloud.com/Hexo/IDEA.webp
 poster:
   headline: IDEA 快捷键大全
 date: 2026-01-04 17:59:34

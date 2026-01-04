@@ -6,10 +6,9 @@ poster:
   topic: Netty源码与优化
   headline: Netty学习系列之源码与优化篇
   caption: 深入Netty源码实现，掌握性能优化技巧和参数调优方法
-  color: "#42b549"
 date: 2025-12-23
 description: 深入分析Netty的源码实现机制，包括启动过程剖析、NioEventLoop详解、参数调优、RPC框架实现等高级优化主题。
-cover: 
+cover: https://images.unsplash.com/photo-1545987796-200677ee1011
 banner: 
 author: Alander
 ---

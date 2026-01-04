@@ -1,11 +1,42 @@
+#多季显示
+#series:
+#  - title: "权力的游戏"
+#    seasons:
+#      - rating: 9.3
+#        episodes: 10
+#      - rating: 9.5
+#        episodes: 10
+#      - rating: 9.7
+#        episodes: 6
+#    desc: "史诗奇幻剧集..."
+#    status: "已完结"
+#    cover: "example.com/got.jpg"
+
 # 电视剧分类
 series:
-  - title: "权力的游戏"
+  - title: "权力的游戏(全八季)"
     cover: "https://img1.doubanio.com/view/photo/s_ratio_poster/public/p896064368.webp"
     desc: "史诗级奇幻题材电视剧，维斯特洛大陆的王权争夺战。"
     rating: 8.9
-    recommend: 5
-    status: "追剧中"
+    status: "已看"
+  - title: "怪奇物语(全五季)"
+    cover: "https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2364206200.webp"
+    desc: "《怪奇物语》：向征服了一代人的 80 年代经典作品致敬。《怪奇物语》以 1983 年的印第安纳州为背景，一个小男孩莫名其妙地消失了。当朋友、家人和当地警察寻找答案时，他们都被卷入一个非同寻常的谜团，其中涉及绝密的政府实验、恐怖的超自然力量，还有一个非常奇怪的小女孩。"
+    category: [美剧, 恐怖]
+    seasons:
+          - rating: 9.1
+          - rating: 8.9
+          - rating: 8.7
+          - rating: 9.2
+          - rating: 9.3
+    status: "已看"
+  - title: "星期三(全两季)"
+    cover: "https://img1.doubanio.com/view/photo/l/public/p2881559729.webp"
+    desc: "星期三·亚当斯（珍娜·奥尔特加 饰）聪明、爱挖苦人，内心有点死气沉沉。在调查一起连环杀人案时，她在奈弗莫尔学院结识了新朋友，也遇见了新对手。"
+    seasons:
+      - rating: 7.8
+      - rating: 8.4
+    status: "已看"
 
 # 电影分类
 movies:
@@ -13,7 +44,6 @@ movies:
     cover: "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2614988097.webp"
     desc: "一部关于时间、爱与太空探索的科幻巨作。"
     rating: 9.3
-    recommend: 5
     status: "已看"
 
 
@@ -23,5 +53,4 @@ anime:
     cover: "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2912972913.webp"
     desc: "人类与巨人的生存之战，复杂的世界观和深刻的主题。"
     rating: 9.7
-    recommend: 5
     status: "已看"
