@@ -8,70 +8,11 @@ banner:
 ---
 
 <style>
-/* 友链页面专属样式 - 星际穿越主题 */
-:root {
-  --space-dark: #0a0e27;
-  --nebula-purple: #6b4c9a;
-  --starlight: #f0e6ff;
-  --cosmic-blue: #1a237e;
-  --supernova: #ff6b6b;
-  --galaxy-teal: #00d9ff;
-}
-
+/* 友链页面样式 - 与其他页面保持一致 */
 .friends-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 60px 20px;
-}
-
-/* 星空背景 */
-.friends-container::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    radial-gradient(1px 1px at 10% 10%, var(--starlight) 1px, transparent 0),
-    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8) 1px, transparent 0),
-    radial-gradient(1px 1px at 30% 70%, var(--starlight) 1px, transparent 0),
-    radial-gradient(2px 2px at 40% 50%, rgba(255,255,255,0.6) 1px, transparent 0),
-    radial-gradient(1px 1px at 50% 80%, var(--starlight) 1px, transparent 0),
-    radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,0.7) 1px, transparent 0),
-    radial-gradient(1px 1px at 70% 60%, var(--starlight) 1px, transparent 0),
-    radial-gradient(2px 2px at 80% 40%, rgba(255,255,255,0.9) 1px, transparent 0),
-    radial-gradient(1px 1px at 90% 90%, var(--starlight) 1px, transparent 0);
-  background-size: 200px 200px;
-  background-color: var(--space-dark);
-  z-index: -2;
-  animation: twinkle 8s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-/* 星云效果 */
-.friends-container::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    radial-gradient(ellipse at 20% 80%, rgba(107, 76, 154, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(0, 217, 255, 0.2) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(26, 35, 126, 0.4) 0%, transparent 70%);
-  z-index: -1;
-  animation: nebula 20s ease-in-out infinite;
-}
-
-@keyframes nebula {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
 }
 
 /* 标题样式 */
@@ -80,17 +21,13 @@ banner:
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 10px;
-  background: linear-gradient(135deg, var(--starlight) 0%, var(--galaxy-teal) 50%, var(--supernova) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 0 40px rgba(0, 217, 255, 0.3);
+  color: var(--text-main, #2c3e50);
   letter-spacing: 2px;
 }
 
 .section-subtitle {
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted, #95a5a6);
   font-size: 1.1rem;
   margin-bottom: 60px;
   font-weight: 300;
@@ -106,13 +43,12 @@ banner:
 
 .category-icon {
   font-size: 2rem;
-  filter: drop-shadow(0 0 10px var(--galaxy-teal));
 }
 
 .category-title {
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--starlight);
+  color: var(--text-main, #2c3e50);
   position: relative;
 }
 
@@ -123,7 +59,7 @@ banner:
   left: 0;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--galaxy-teal), transparent);
+  background: var(--primary, #4a90e2);
   border-radius: 2px;
 }
 
@@ -137,40 +73,20 @@ banner:
 /* 友链卡片 */
 .friend-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
   padding: 25px;
-  backdrop-filter: blur(10px);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   overflow: hidden;
   cursor: pointer;
   text-decoration: none;
   display: block;
 }
 
-.friend-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.5s;
-}
-
-.friend-card:hover::before {
-  left: 100%;
-}
-
 .friend-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  border-color: var(--galaxy-teal);
-  box-shadow: 
-    0 20px 40px rgba(0, 217, 255, 0.2),
-    0 0 60px rgba(0, 217, 255, 0.1),
-    inset 0 0 20px rgba(0, 217, 255, 0.05);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
 }
 
 /* 卡片内容 */
@@ -179,27 +95,25 @@ banner:
   height: 70px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--nebula-purple);
-  box-shadow: 0 0 20px rgba(107, 76, 154, 0.4);
+  border: 3px solid #eee;
   margin-bottom: 15px;
   transition: transform 0.3s;
 }
 
 .friend-card:hover .friend-avatar {
   transform: rotate(360deg);
-  border-color: var(--galaxy-teal);
 }
 
 .friend-name {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--starlight);
+  color: var(--text-main, #2c3e50);
   margin-bottom: 8px;
 }
 
 .friend-desc {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted, #95a5a6);
   line-height: 1.6;
   margin-bottom: 15px;
   display: -webkit-box;
@@ -217,44 +131,35 @@ banner:
 .friend-tag {
   font-size: 0.75rem;
   padding: 4px 12px;
-  background: rgba(107, 76, 154, 0.3);
-  color: var(--starlight);
+  background: var(--tag-bg, #f1f3f5);
+  color: var(--text-muted, #95a5a6);
   border-radius: 20px;
-  border: 1px solid rgba(107, 76, 154, 0.5);
-  transition: all 0.3s;
-}
-
-.friend-card:hover .friend-tag {
-  background: rgba(0, 217, 255, 0.2);
-  border-color: var(--galaxy-teal);
 }
 
 /* 添加友链区域 */
 .add-friend-section {
   margin-top: 80px;
   padding: 50px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 2px dashed rgba(107, 76, 154, 0.5);
-  border-radius: 25px;
+  background: #fff;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
   text-align: center;
-  backdrop-filter: blur(10px);
   transition: all 0.3s;
 }
 
 .add-friend-section:hover {
-  border-color: var(--galaxy-teal);
-  background: rgba(0, 217, 255, 0.05);
+  border-color: var(--primary, #4a90e2);
 }
 
 .add-friend-title {
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--starlight);
+  color: var(--text-main, #2c3e50);
   margin-bottom: 15px;
 }
 
 .add-friend-desc {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted, #95a5a6);
   margin-bottom: 25px;
   line-height: 1.8;
 }
@@ -262,21 +167,18 @@ banner:
 .contact-btn {
   display: inline-block;
   padding: 15px 40px;
-  background: linear-gradient(135deg, var(--nebula-purple), var(--cosmic-blue));
-  color: var(--starlight);
+  background: var(--primary, #4a90e2);
+  color: #fff;
   text-decoration: none;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
   transition: all 0.3s;
-  box-shadow: 0 10px 30px rgba(107, 76, 154, 0.3);
 }
 
 .contact-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 
-    0 15px 40px rgba(107, 76, 154, 0.4),
-    0 0 60px rgba(0, 217, 255, 0.2);
+  box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
 }
 
 /* 响应式 */
