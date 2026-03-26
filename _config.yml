@@ -118,5 +118,5 @@ theme: stellar
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repo: git@github.com:alander110/alander110-hexo.git
+  repo: https://github.com/alander110/alander110-hexo.git
   branch: gh-pages
