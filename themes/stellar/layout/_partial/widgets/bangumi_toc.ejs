@@ -1,0 +1,280 @@
+<%
+// 番剧目录 widget - 显示电影、电视剧、动漫等分类
+const bangumiData = site.data.bangumi;
+
+function layoutTocHeader(title, count) {
+  var el = '';
+  el += `<div class="widget-header dis-select collapsed" onclick="toggleBangumiCategory(this)">`;
+  el += `<span class="name">${title}</span>`;
+  // 添加展开/折叠图标
+  el += `<svg class="toggle-icon" viewBox="0 0 1024 1024" width="16" height="16">`;
+  el += `<path d="M512 692L228 408l56-56 228 228 228-228 56 56z" fill="currentColor"/>`;
+  el += `</svg>`;
+  el += `</div>`;
+  return el;
+}
+
+function layoutBangumiItems(items) {
+  var el = '';
+  if (!items || items.length === 0) return el;
+  
+  el += `<div class="bangumi-list">`;
+  items.forEach(function(item, index) {
+    const itemId = 'bangumi-' + item.title.replace(/\s+/g, '-').toLowerCase();
+    el += `<a class="bangumi-item" href="#${itemId}" title="${item.title}">`;
+    el += `<span class="item-index">${index + 1}</span>`;
+    el += `<span class="item-title">${item.title}</span>`;
+    el += `</a>`;
+  });
+  el += `</div>`;
+  return el;
+}
+
+function layoutDiv() {
+  if (!bangumiData) return '';
+  
+  var el = '';
+  const categoryMap = [
+    { key: 'series', name: '电视剧' },
+    { key: 'movies', name: '电影' },
+    { key: 'anime', name: '动漫' }
+  ];
+  
+  let hasContent = false;
+  
+  categoryMap.forEach(function(cat, index) {
+    if (bangumiData[cat.key] && bangumiData[cat.key].length > 0) {
+      hasContent = true;
+      const count = bangumiData[cat.key].length;
+      
+      el += `<div class="bangumi-category-widget">`;
+      el += layoutTocHeader(cat.name, count);
+      el += `<div class="widget-body fs14 bangumi-content">`;
+      el += layoutBangumiItems(bangumiData[cat.key]);
+      el += `</div>`;
+      el += `</div>`;
+    }
+  });
+  
+  if (hasContent) {
+    return `<widget class="widget-wrapper doc-tree post-list bangumi-toc">${el}</widget>`;
+  } else {
+    return '';
+  }
+}
+%>
+
+<%- layoutDiv() %>
+
+<script>
+/**
+ * 切换番剧分类的展开/折叠状态
+ */
+function toggleBangumiCategory(header) {
+  header.classList.toggle('collapsed');
+  const content = header.nextElementSibling;
+  if (content) {
+    if (header.classList.contains('collapsed')) {
+      content.style.display = 'none';
+    } else {
+      content.style.display = 'block';
+    }
+  }
+}
+
+/**
+ * 展开指定分类
+ */
+function expandBangumiCategory(categoryKey) {
+  // 找到对应的分类标题
+  const allHeaders = document.querySelectorAll('.bangumi-toc .widget-header');
+  allHeaders.forEach(function(header) {
+    const nameSpan = header.querySelector('.name');
+    if (nameSpan) {
+      const categoryName = nameSpan.textContent.trim();
+      const categoryMap = {
+        'series': '电视剧',
+        'movies': '电影',
+        'anime': '动漫'
+      };
+      
+      if (categoryName === categoryMap[categoryKey]) {
+        // 展开这个分类
+        if (header.classList.contains('collapsed')) {
+          header.classList.remove('collapsed');
+          const content = header.nextElementSibling;
+          if (content) {
+            content.style.display = 'block';
+          }
+        }
+      }
+    }
+  });
+}
+
+/**
+ * 平滑滚动到目标位置
+ */
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.bangumi-item').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      
+      if (targetElement) {
+        // 先找到目标元素所在的分类面板
+        const panel = targetElement.closest('.tab-panel');
+        if (panel) {
+          const panelKey = panel.id.replace('panel-', '');
+          
+          // 先切换到对应的 tab
+          const tabBtn = document.querySelector(`.tab-btn[onclick*="${panelKey}"]`);
+          if (tabBtn && !tabBtn.classList.contains('active')) {
+            // 调用主页面的 switchTab 函数
+            if (typeof window.switchTab === 'function') {
+              window.switchTab(tabBtn, panelKey);
+            } else {
+              // 如果 switchTab 函数不存在，手动切换
+              document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+              tabBtn.classList.add('active');
+              
+              document.querySelectorAll('.tab-panel').forEach(p => {
+                p.style.display = 'none';
+                p.classList.remove('active');
+              });
+              
+              panel.style.display = 'block';
+              setTimeout(() => panel.classList.add('active'), 10);
+            }
+          }
+          
+          // 展开对应的分类
+          expandBangumiCategory(panelKey);
+        }
+        
+        // 延迟一下再滚动，确保分类已经展开
+        setTimeout(function() {
+          const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset - 100;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+          
+          // 高亮当前选中的项目
+          document.querySelectorAll('.bangumi-item').forEach(function(item) {
+            item.classList.remove('active');
+          });
+          this.classList.add('active');
+        }.bind(this), 300);
+      }
+    });
+  });
+});
+</script>
+
+<style>
+/* 番剧目录样式 */
+.bangumi-toc .widget-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  transition: background-color 0.2s;
+}
+
+.bangumi-toc .widget-header:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.bangumi-toc .widget-header .name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-main);
+  text-align: left;
+}
+
+.bangumi-toc .widget-header .count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--tag-bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+.bangumi-toc .widget-header .toggle-icon {
+  transition: transform 0.3s;
+  color: var(--text-muted);
+}
+
+.bangumi-toc .widget-header.collapsed .toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.bangumi-toc .bangumi-content {
+  padding: 8px 0;
+}
+
+.bangumi-toc .bangumi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bangumi-toc .bangumi-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  gap: 4px;
+}
+
+.bangumi-toc .bangumi-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--primary);
+}
+
+.bangumi-toc .bangumi-item.active {
+  background-color: rgba(74, 144, 226, 0.1);
+  color: var(--primary);
+}
+
+.bangumi-toc .bangumi-item .item-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--tag-bg);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.bangumi-toc .bangumi-item .item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* 默认折叠状态 */
+.bangumi-toc .bangumi-content {
+  display: none;
+}
+
+.bangumi-toc .widget-header.collapsed + .bangumi-content {
+  display: none;
+}
+
+.bangumi-toc .widget-header:not(.collapsed) + .bangumi-content {
+  display: block;
+}
+</style>

@@ -147,6 +147,13 @@ site_tree:
   page:
     leftbar: recent
     rightbar: toc
+  # 追剧页面配置 layout: bangumi
+  bangumi:
+    menu_id: post
+    leftbar:
+      - layout: bangumi_toc
+      - recent
+    rightbar: null
 
 
 ######## Notebook ########

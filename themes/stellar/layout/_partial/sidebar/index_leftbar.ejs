@@ -34,6 +34,8 @@ if (page.leftbar == null) {
     sidebar = site_tree.error_page.leftbar
   } else if (page.layout === 'page') {
     sidebar = site_tree.page.leftbar
+  } else if (page.layout === 'bangumi') {
+    sidebar = site_tree.bangumi.leftbar
   } else if (page.layout === 'post') {
     sidebar = site_tree.post.leftbar
   } else if (page.layout == null) {
