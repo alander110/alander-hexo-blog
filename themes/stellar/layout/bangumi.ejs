@@ -2,9 +2,9 @@
     <nav class="category-tabs">
         <%
         const categoryMap = [
-            { key: 'series', name: '电视剧', icon: '📺' },
-            { key: 'movies', name: '电影', icon: '🎬' },
-            { key: 'anime', name: '动漫', icon: '🎌' }
+            { key: 'series', name: '电视剧', icon: '' },
+            { key: 'movies', name: '电影', icon: '' },
+            { key: 'anime', name: '动漫', icon: '' }
         ];
         %>
         <% categoryMap.forEach(function(cat, index){ %>
@@ -60,7 +60,7 @@
                                                 <span class="s-pill">S<%= i+1 %>:<b><%= s.rating || '-' %></b></span>
                                             <% }); %>
                                         <% } else { %>
-                                            <span class="single-rate">⭐ <%= item.rating || 'N/A' %></span>
+                                            <span class="single-rate"> <%= item.rating || 'N/A' %></span>
                                         <% } %>
                                     </div>
 

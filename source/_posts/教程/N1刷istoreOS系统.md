@@ -1,15 +1,10 @@
 ---
-title: N1盒子刷iStoreOS系统详细教程
-tags: [路由器, N1盒子, 刷机, iStoreOS, OpenWrt, 旁路由]
+title: N1刷iStoreOS系统
+tags: [N1, iStoreOS, OpenWrt]
 categories: [教程]
-poster:
-  topic: N1盒子刷iStoreOS系统详细教程
-  headline: 手把手教你用U盘/线刷两种方式安装iStoreOS
-  caption: 包含详细步骤、常见问题及救砖方案
-  color: 
 date: 2025-12-23
-description: 本教程详细介绍了斐讯N1盒子刷入iStoreOS系统的完整流程，涵盖U盘启动和USB_Burning_Tool线刷两种方法。包括准备工作、降级步骤、系统安装、常见问题解决方案以及变砖救砖指南，适合新手和进阶用户参考。
-cover: https://alander-1373233303.cos.ap-nanjing.myqcloud.com/Obsidian/2025/12/23/1766501031613-MVIMG_20251223_223647.jpg
+description: 本教程详细介绍了斐讯N1盒子刷入iStoreOS系统的完整流程。包括准备工作、降级步骤、系统安装、常见问题解决方案以及变砖救砖指南。
+cover: https://alander-1373233303.cos.ap-nanjing.myqcloud.com/Hexo/n1.png
 banner: 
 ---
 

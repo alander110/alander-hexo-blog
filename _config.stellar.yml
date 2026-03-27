@@ -84,9 +84,9 @@ footer:
     unsplash:
       icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/3616429.svg"/>'
       url: https://
-    comments:
-      icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder/social/942ebbf1a4b91.svg"/>'
-      url: https://
+    theme:
+      icon: default:theme
+      onclick: 'switchTheme()'
 
 # ==================== 搜索配置 ====================
 # 文章搜索设置
