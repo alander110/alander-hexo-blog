@@ -41,29 +41,6 @@
 
                                 <div class="media-info">
                                     <h3 class="media-name"><%= item.title %></h3>
-
-                                    <div class="tags-row">
-                                        <% if (item.category) { %>
-                                            <% if (Array.isArray(item.category)) { %>
-                                                <% item.category.forEach(function(tag){ %>
-                                                    <span class="meta-tag"><%= tag %></span>
-                                                <% }); %>
-                                            <% } else { %>
-                                                <span class="meta-tag"><%= item.category %></span>
-                                            <% } %>
-                                        <% } %>
-                                    </div>
-
-                                    <div class="ratings-scroll">
-                                        <% if (item.seasons) { %>
-                                            <% item.seasons.forEach(function(s, i) { %>
-                                                <span class="s-pill">S<%= i+1 %>:<b><%= s.rating || '-' %></b></span>
-                                            <% }); %>
-                                        <% } else { %>
-                                            <span class="single-rate"> <%= item.rating || 'N/A' %></span>
-                                        <% } %>
-                                    </div>
-
                                     <p class="media-desc"><%= item.desc %></p>
                                 </div>
                             </div>
@@ -190,47 +167,11 @@
 
     .media-name {
         font-size: 15px !important;
-        margin: 0 0 6px 0 !important;
+        margin: 0 0 8px 0 !important;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         color: var(--text-main);
-    }
-
-    /* 分类标签样式 (支持多标签) */
-    .tags-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        margin-bottom: 8px;
-    }
-
-    .meta-tag {
-        background: var(--tag-bg);
-        color: #7f8c8d;
-        font-size: 10px;
-        padding: 1px 6px;
-        border-radius: 4px;
-    }
-
-    /* 评分横向排列 */
-    .ratings-scroll {
-        display: flex;
-        gap: 4px;
-        overflow-x: auto;
-        margin-bottom: 8px;
-        scrollbar-width: none;
-    }
-    .ratings-scroll::-webkit-scrollbar { display: none; }
-
-    .s-pill {
-        font-size: 10px;
-        background: #fff9f0;
-        color: #e67e22;
-        padding: 1px 5px;
-        border-radius: 3px;
-        border: 1px solid #ffecdb;
-        white-space: nowrap;
     }
 
     .media-desc {
