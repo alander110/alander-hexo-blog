@@ -39,6 +39,6 @@ tagcloud:
 timeline:
   layout: timeline
   title: 近期动态
-  api: https://n1memos.fy.takin.cc/api/v1/memos?pageSize=10
+  api: https://lkmemos.fy.takin.cc/api/v1/memos?pageSize=10
   type: memos
   hide: user,footer

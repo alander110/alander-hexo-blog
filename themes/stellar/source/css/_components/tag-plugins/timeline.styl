@@ -238,3 +238,28 @@ aside .tag-plugin.timeline[data-api] .body .lazy-box
     display: flex
     .image-bg+.image-bg
       margin-left: 4px
+  .reactions
+    display: flex
+    flex-wrap: wrap
+    gap: 4px
+    margin-top: 0.5rem
+    .reaction
+      background: var(--block)
+      padding: 2px 8px
+      border-radius: 12px
+      font-size: $fs-13
+      display: inline-flex
+      align-items: center
+      gap: 4px
+  .relations
+    margin-top: 0.5rem
+    .relation
+      background: var(--block)
+      padding: 2px 8px
+      border-radius: 4px
+      font-size: $fs-13
+      color: var(--theme)
+      text-decoration: none
+      display: inline-block
+      &:hover
+        text-decoration: underline

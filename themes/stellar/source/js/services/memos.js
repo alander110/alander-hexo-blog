@@ -24,11 +24,38 @@ utils.jq(() => {
 
     async function createMemoCell(item, memos, users, hide, default_avatar, host) {
       const versionHandler = versionHandlers[memos.version] || versionHandlers["feature"];
-      return `<div class="timenode">
+      let bodyContent = marked.parse(item.content || '');
+      
+      // 添加图片
+      const images = versionHandler.buildImages(item, host);
+      if (images.length > 0) {
+        bodyContent += images.join('');
+      }
+      
+      // 添加引用关系
+      if (versionHandler.buildRelations) {
+        const relations = versionHandler.buildRelations(item, memos);
+        if (relations) bodyContent += relations;
+      }
+      
+      // 添加反应
+      if (versionHandler.buildReactions) {
+        const reactions = versionHandler.buildReactions(item);
+        if (reactions) bodyContent += reactions;
+      }
+      
+      // 作者 ID 映射
+      const creatorId = item?.creator?.split('/')[1];
+      const authorMap = {
+        '1': 'alander',
+        '4': 'lau'
+      };
+      const authorName = authorMap[creatorId] || 'memos';
+      
+      return `<div class="timenode" id="${item.name ? item.name.split('/')[1] : ''}">
                       <div class="header">${!users.length && !hide.includes('user') ? await versionHandler.buildUser(item, memos, default_avatar) : ''}
-                      <span>${versionHandler.buildDate(item).toLocaleString()}</span></div>
-                      <div class="body">${marked.parse(item.content || '')}
-                      <p>${versionHandler.buildImages(item, host).join('')}</p>
+                      <span>${versionHandler.buildDate(item).toLocaleString()} · ${authorName}</span></div>
+                      <div class="body">${bodyContent}
                       </div></div>`;
     }
 
@@ -68,9 +95,43 @@ utils.jq(() => {
           return `<div class="user-info">${avatarUrl ? `<img src="${avatarUrl}">` : ''}<span>${name}</span></div>`;
         },
         buildDate: item => new Date(item.createTime),
-        buildImages: (item) => (item.resources || []).filter(res => res.type?.includes('image/')).map(res =>
-            `<p><img src="${res.externalLink || `https://${host}/o/r/${res.id}`}"></p>`
-        )
+        buildImages: (item, host) => {
+          // 支持 attachments (v1 API) �?resources (旧版 API)
+          const attachments = item.attachments || item.resources || [];
+          return attachments
+            .filter(res => res.type?.includes('image/') || res.filename?.match(/\.(jpg|jpeg|png|gif|webp|svg)$/i))
+            .map(res => `<p><img src="${res.externalLink || res.url || `https://${host}/o/r/${res.id}`}" alt="${res.filename || ''}"></p>`);
+        },
+        buildReactions: (item) => {
+          // 处理点赞/表情反应
+          if (!item.reactions || item.reactions.length === 0) return '';
+          // reactionType ֱ�Ӿ��Ǳ�����ţ�����Ҫӳ��
+          const reactionCounts = {};
+          item.reactions.forEach(reaction => {
+            // reactionType 直接就是表情符号
+            const type = reaction.reactionType || '👍';
+            reactionCounts[type] = (reactionCounts[type] || 0) + 1;
+          });
+          let html = '<div class="reactions">';
+          Object.entries(reactionCounts).forEach(([emoji, count]) => {
+            html += `<span class="reaction">${emoji} ${count}</span>`;
+          });
+          html += '</div>';
+          return html;
+        },
+        buildRelations: (item, memos) => {
+          // 处理引用/回复关系
+          if (!item.relations || item.relations.length === 0) return '';
+          let html = '<div class="relations">';
+          item.relations.forEach(rel => {
+            if (rel.relatedMemo && rel.relatedMemo.name) {
+              const memoId = rel.relatedMemo.name.split('/')[1];
+              html += `<a class="relation" href="#${memoId}">🔗 引用</a>`;
+            }
+          });
+          html += '</div>';
+          return html;
+        }
       },
       "feature": {
         buildUser: async () => "memos",
@@ -94,3 +155,5 @@ utils.jq(() => {
     };
   });
 });
+
+
