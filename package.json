@@ -9,10 +9,10 @@
     "server": "hexo server"
   },
   "hexo": {
-    "version": "8.1.1"
+    "version": "7.3.0"
   },
   "dependencies": {
-    "hexo": "^8.0.0",
+    "hexo": "^7.3.0",
     "hexo-deployer-git": "^4.0.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-baidu-sitemap": "^0.1.9",
@@ -26,6 +26,7 @@
     "hexo-server": "^3.0.0",
     "hexo-theme-landscape": "^1.0.0",
     "hexo-wordcount": "^6.0.1",
-    "probe-image-size": "^7.2.3"
+    "probe-image-size": "^7.2.3",
+    "strip-ansi": "^6.0.1"
   }
 }

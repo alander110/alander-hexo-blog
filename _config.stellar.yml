@@ -96,6 +96,15 @@ search:
     skip_search: [] # 指定 path 中的内容不被搜索。
     codeblock: true # 是否搜索代码块（需要content: true)
 
+# ==================== 侧边栏布局配置 ====================
+site_tree:
+  home:
+    leftbar: welcome, recent
+    rightbar: github_heatmap
+  post:
+    leftbar: related, recent
+    rightbar: ghrepo, toc
+
 # ==================== 评论配置 ====================
 # 评论系统设置
 comments:

@@ -11,10 +11,18 @@ ghuser:
   layout: ghuser
   username: alander110 # your github login username
   avatar: true # show avatar or not
-  menu: true # show menu or not
+  menu: false # 隐藏仓库列表等额外数据
 
 ghrepo:
   layout: ghrepo
+
+github_heatmap:
+  layout: markdown
+  title: <center><b>GitHub 贡献</b></center>
+  content: |
+    <img src="https://ghchart.rshah.org/409ba5/alander110" 
+         alt="GitHub Contribution Chart" 
+         style="width: 100%; border-radius: 8px;" />
 
 
 related:
